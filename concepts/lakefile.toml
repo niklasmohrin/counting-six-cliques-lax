@@ -1,0 +1,27 @@
+name = "Lax158776"
+defaultTargets = ["Lax158776"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+# the word RAM
+[[require]]
+name = "Lax808846"
+git = "https://github.com/lax-archive/lax-submissions"
+rev = "9394e531cc51cb67a0214bca3f9264dfe97ba5c7"
+subDir = "word-ram/concepts"
+
+# logarithmic word length
+[[require]]
+name = "Lax489179"
+git = "https://github.com/EdouardBonnet/fine-grained-hypotheses"
+rev = "a848dc13a5f23c14c9bb13f3cdf87d6e71a3e70a"
+subDir = "concepts"
+
+[[lean_lib]]
+name = "Lax158776"

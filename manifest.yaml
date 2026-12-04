@@ -1,0 +1,21 @@
+specVersion: "1"
+id: lax-158776
+leanVersion: "v4.33.0"
+mathlibVersion: "db584cd6d46c92f209a44c0f1c829460d327499d"
+title: "Counting $6$-Cliques in $O(n^{5.97})$ Time and $O(\\log n)$ Space: A Word RAM Implementation"
+authors:
+  - name: Niklas Mohrin
+    orcid: "0009-0004-8296-0167"
+    github: niklasmohrin
+  - name: Claude Opus 5.5
+bibEntries:
+  - |
+    @article{ameli2026counting,
+      title={Counting $6$-Cliques in $O(n^{5.97})$ Time and $O(\log n)$ Space},
+      author={Jabal Ameli, Afrouz and Mohrin, Niklas and Nederlof, Jesper},
+      doi={10.48550/arXiv.2611.24750},
+      year={2026}
+    }
+paper:
+  folder: paper
+  main: main.tex

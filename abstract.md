@@ -1,0 +1,2 @@
+This submission formalizes the algorithm by Jabal Ameli, Mohrin, and Nederlof ([arXiv 2611.24750](https://arxiv.org/abs/2611.24750)), which computes the number of $6$-cliques in an $n$-vertex graph using $O(n^{5.97})$ time and $O(\log n)$ space.
+The algorithm is stated as a program in the word RAM model of [lax-808846](https://laxarchive.org/lax-808846/) with words of $\Theta(\log n)$ bits, whose working memory is a constant number of words.
