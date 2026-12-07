@@ -18,8 +18,9 @@ factored evaluation (Lemma 5, via Lemma 3) when `9|S| ≤ t` and by the direct e
 It is written in a small expression language whose compiler to the word RAM is verified:
 compiled code computes the value of the expression, runs within an explicit cost, and
 uses a number of cells bounded by the nesting height of the expression. The cost is
-`O(t^d (2^(46 t) + N^6 ∑_S \min(2^(|S|-t), q^(-|S|))))` for `N = 256^t`, which is
-`O(N^(6 - 1/32) polylog N) ⊆ O((n+2)^5.97)`.
+`O(t^d (2^{44 t} + n^6 ∑_S \min(2^{|S|-t}, q^{-|S|})))` for `n = 256^t`.
+The first term `2^{44 t}` is the paper's `n^{11/2}`; altogether the cost is
+`O(n^{6 - 1/32} \text{ polylog } n) ⊆ O(n^{5.97})`.
 -/
 theorem sixCliqueCounting :
     ∃ (p : Program) (b K : ℕ) (C : ℝ),
@@ -44,12 +45,12 @@ theorem sixCliqueCounting :
   refine ⟨t, ?_, hrun, hmem⟩
   have h1 := hcost G
   have h2 := hC n
-  have : t ≤ (A + 2) * (tOf n + 1) ^ d * (2 ^ (46 * tOf n) + minSum (tOf n)) + (A + 2) := by
-    have : A * (tOf n + 1) ^ d * (2 ^ (46 * tOf n) + minSum (tOf n)) ≤
-        (A + 2) * (tOf n + 1) ^ d * (2 ^ (46 * tOf n) + minSum (tOf n)) := by
+  have : t ≤ (A + 2) * (tOf n + 1) ^ d * (2 ^ (44 * tOf n) + minSum (tOf n)) + (A + 2) := by
+    have : A * (tOf n + 1) ^ d * (2 ^ (44 * tOf n) + minSum (tOf n)) ≤
+        (A + 2) * (tOf n + 1) ^ d * (2 ^ (44 * tOf n) + minSum (tOf n)) := by
       gcongr; omega
     omega
-  calc (t : ℝ) ≤ (((A + 2) * (tOf n + 1) ^ d * (2 ^ (46 * tOf n) + minSum (tOf n)) + (A + 2) : ℕ) : ℝ) := by
+  calc (t : ℝ) ≤ (((A + 2) * (tOf n + 1) ^ d * (2 ^ (44 * tOf n) + minSum (tOf n)) + (A + 2) : ℕ) : ℝ) := by
         exact_mod_cast this
     _ ≤ C * ((n : ℝ) + 2) ^ (5.97 : ℝ) := h2
 

@@ -5,7 +5,7 @@ Asymptotic bookkeeping for the running time of the 6-clique program.
 
 The program works with the parameters `q = 256`, `t = tOf n`, `N = 256 ^ t`
 (so that `n ≤ N`), and strings of length `ℓ = 2 t`. Its exact step count is
-bounded by `A * (t + 1) ^ d * (2 ^ (46 t) + minSum t) + A` for constants
+bounded by `A * (t + 1) ^ d * (2 ^ (44 t) + minSum t) + A` for constants
 `A, d`, where `minSum t = ∑_{S ⊆ [2t]} min (2 ^ (47 t + |S|)) (2 ^ (48 t - 8 |S|))`
 is `N ^ 6 ∑_S min (2 ^ (|S| - t), q ^ (-|S|))`. This file shows that such a
 bound is `O((n + 2) ^ 5.97)`.
@@ -111,7 +111,7 @@ theorem M_lt_B :
 
 /-- Bound in terms of `t`. -/
 theorem bound_t (A d : ℕ) : ∃ K : ℝ, ∀ t : ℕ,
-    (A : ℝ) * ((t : ℝ) + 1) ^ d * ((2 : ℝ) ^ (46 * t) + (minSum t : ℝ)) + A ≤
+    (A : ℝ) * ((t : ℝ) + 1) ^ d * ((2 : ℝ) ^ (44 * t) + (minSum t : ℝ)) + A ≤
       K * ((256 : ℝ) ^ (5.97 : ℝ)) ^ t := by
   set B := (256 : ℝ) ^ (5.97 : ℝ) with hB
   set M := Real.sqrt 2 ^ 95 * (1 + (Real.sqrt 2 ^ 7)⁻¹) ^ 2 with hM
@@ -119,20 +119,20 @@ theorem bound_t (A d : ℕ) : ∃ K : ℝ, ∀ t : ℕ,
   have hBpos : 0 < B := by linarith
   have hMpos : 0 < M := by positivity
   have hMB : M < B := M_lt_B
-  have h46 : (2 : ℝ) ^ 46 < B := by
+  have h44 : (2 : ℝ) ^ 44 < B := by
     apply lt_of_pow_lt_pow_left₀ 4 (by positivity)
     refine lt_of_lt_of_le ?_ B_pow_four
     norm_num
-  obtain ⟨K1, hK1⟩ := poly_geom_bdd d (q := 2 ^ 46 / B) (by positivity)
-    ((div_lt_one hBpos).2 h46)
+  obtain ⟨K1, hK1⟩ := poly_geom_bdd d (q := 2 ^ 44 / B) (by positivity)
+    ((div_lt_one hBpos).2 h44)
   obtain ⟨K2, hK2⟩ := poly_geom_bdd d (q := M / B) (by positivity) ((div_lt_one hBpos).2 hMB)
   refine ⟨A * K1 + A * K2 + A, fun t => ?_⟩
   have hBt : 0 < B ^ t := by positivity
   have hA : (0 : ℝ) ≤ A := by positivity
-  have e1 : ((t : ℝ) + 1) ^ d * (2 : ℝ) ^ (46 * t) ≤ K1 * B ^ t := by
+  have e1 : ((t : ℝ) + 1) ^ d * (2 : ℝ) ^ (44 * t) ≤ K1 * B ^ t := by
     have := mul_le_mul_of_nonneg_right (hK1 t) hBt.le
-    calc ((t : ℝ) + 1) ^ d * (2 : ℝ) ^ (46 * t)
-        = ((t : ℝ) + 1) ^ d * (2 ^ 46 / B) ^ t * B ^ t := by
+    calc ((t : ℝ) + 1) ^ d * (2 : ℝ) ^ (44 * t)
+        = ((t : ℝ) + 1) ^ d * (2 ^ 44 / B) ^ t * B ^ t := by
           rw [div_pow, pow_mul]; field_simp
       _ ≤ K1 * B ^ t := this
   have e2 : ((t : ℝ) + 1) ^ d * (minSum t : ℝ) ≤ K2 * B ^ t := by
@@ -161,7 +161,7 @@ theorem pow_tOf_le (n : ℕ) : 256 ^ tOf n ≤ 256 * (n + 2) := by
 
 theorem cost_isBigO (A d : ℕ) :
     ∃ C : ℝ, ∀ n : ℕ,
-      ((A * (tOf n + 1) ^ d * (2 ^ (46 * tOf n) + minSum (tOf n)) + A : ℕ) : ℝ) ≤
+      ((A * (tOf n + 1) ^ d * (2 ^ (44 * tOf n) + minSum (tOf n)) + A : ℕ) : ℝ) ≤
         C * ((n : ℝ) + 2) ^ (5.97 : ℝ) := by
   obtain ⟨K, hK⟩ := bound_t A d
   have hK0 : 0 ≤ K := by

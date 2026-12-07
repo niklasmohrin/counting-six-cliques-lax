@@ -245,7 +245,7 @@ theorem eval_prog {n : ℕ} (G : SimpleGraph (Fin n)) :
 open Classical in
 theorem cost_prog : ∃ A d : ℕ, ∀ {n : ℕ} (G : SimpleGraph (Fin n)),
     prog.cost (wordLength 64 n) (Lax158776.AdjacencyMatrix.encode G) (fun _ => 0) ≤
-      A * (tOf n + 1) ^ d * (2 ^ (46 * tOf n) + minSum (tOf n)) + A := by
+      A * (tOf n + 1) ^ d * (2 ^ (44 * tOf n) + minSum (tOf n)) + A := by
   obtain ⟨A, d, hb⟩ := Main.cost_bodyE
   refine ⟨A + 200, d, ?_⟩
   intro n G
@@ -256,13 +256,13 @@ theorem cost_prog : ∃ A d : ℕ, ∀ {n : ℕ} (G : SimpleGraph (Fin n)),
   generalize tOf n = t at hm hn ⊢
   generalize minSum t = Y at hm ⊢
   have hP : 1 ≤ (t + 1) ^ d := Nat.one_le_pow _ _ (by omega)
-  have hZ8 : 256 ^ t ≤ 2 ^ (46 * t) := by
+  have hZ8 : 256 ^ t ≤ 2 ^ (44 * t) := by
     rw [show (256 : ℕ) = 2 ^ 8 by norm_num, ← pow_mul]
     exact Nat.pow_le_pow_right (by norm_num) (by omega)
-  have hZ2 : 2 ^ (2 * t) ≤ 2 ^ (46 * t) := Nat.pow_le_pow_right (by norm_num) (by omega)
-  have hZ44 : 2 ^ (2 * t) * 2 ^ (42 * t) ≤ 2 ^ (46 * t) := by
+  have hZ2 : 2 ^ (2 * t) ≤ 2 ^ (44 * t) := Nat.pow_le_pow_right (by norm_num) (by omega)
+  have hZ44 : 2 ^ (2 * t) * 2 ^ (42 * t) ≤ 2 ^ (44 * t) := by
     rw [← pow_add]; exact Nat.pow_le_pow_right (by norm_num) (by omega)
-  generalize 2 ^ (46 * t) = Z at hZ8 hZ2 hZ44 ⊢
+  generalize 2 ^ (44 * t) = Z at hZ8 hZ2 hZ44 ⊢
   generalize 2 ^ (2 * t) = F at hm hZ2 hZ44 ⊢
   generalize 2 ^ (42 * t) = X at hm hZ44 ⊢
   generalize (t + 1) ^ d = P at hm hP ⊢
